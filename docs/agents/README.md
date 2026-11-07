@@ -11,3 +11,9 @@ per-repo instance data a skill needs locally.
 - **Triage labels:** default vocabulary (see `teamtools_documentation/docs/agents/triage-labels.md`)
 - **Domain context:** repo-specific domain language is in this repo's `CONTEXT.md`.
 - **Ownership:** public
+
+## Repository skills
+
+- `dictionary-interface-bootstrap`: User-invoked workflow for building an
+  AMPCS/XML mission dictionary-interface draft from confirmed XML exemplars.
+  See `.github/skills/dictionary-interface-bootstrap/SKILL.md`.
