@@ -241,6 +241,29 @@ representative fixtures or sanitized excerpts. Keep large or proprietary
 source files at their existing location when repository storage is
 inappropriate, and make the test setup explicit about that dependency.
 
+## Demo notebook
+
+Generate a Jupyter demo notebook for the target repository at:
+
+`<target>/notebooks/<mission_id>_dictionary_interface_demo.ipynb`
+
+`<mission_id>` is the lowercase mission abbreviation, such as `m20`.
+
+The notebook should show, for each generated parser:
+
+- loading the root dictionary from a fixture or a user-provided path;
+- one lookup by identifier and one iteration over items;
+- the contract fields for one representative item;
+- an unresolved required field, shown as the `NotImplementedError` it raises;
+- an optional field that resolves to `None`.
+
+Use fixtures inside the repository so the notebook runs without the source
+dictionary. Do not hard-code absolute paths. If the source is needed, use a
+variable the user sets at the top of the notebook.
+
+Execute the notebook after generation and confirm every cell completes
+without error. Leave outputs in the notebook so the handoff can show them.
+
 ## Verification and handoff
 
 Run the target repository's discoverable tests, formatter, and type checks
@@ -262,9 +285,9 @@ Produce a concise handoff containing:
 - project identity and target remote;
 - requested parsers and skipped parsers;
 - source exemplars and selected versions;
-- generated modules and tests;
+- generated modules, tests, and the demo notebook path;
 - confirmed, inferred, and unresolved mappings;
-- checks run and their results;
+- checks run and their results, including notebook execution;
 - next decisions needed from the user.
 
 Leave the target working tree with the draft changes uncommitted. Do not
@@ -284,5 +307,6 @@ The workflow is complete only when all of the following are true:
   unresolved;
 - generated code and tests reflect all confirmed mappings;
 - unresolved required fields are visible in code, tests, and the handoff;
+- the demo notebook exists at the required path and executes without error;
 - available checks were run and results were reported;
 - no git side effects beyond working-tree edits occurred.
