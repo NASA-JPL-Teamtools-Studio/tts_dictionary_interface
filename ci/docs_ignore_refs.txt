@@ -1,0 +1,2 @@
+# Branch or tag names matching these fnmatch patterns (one per line) are never published, pruned, or indexed.
+# The gh-pages branch is always ignored, so no patterns are needed by default.

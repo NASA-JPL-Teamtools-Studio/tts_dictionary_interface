@@ -1,0 +1,26 @@
+site_name: tts_dictionary_interface
+docs_dir: docs
+theme:
+  name: readthedocs
+markdown_extensions:
+  - admonition
+  - footnotes
+  - md_in_html
+plugins:
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: sphinx
+            show_source: false
+  - tts-github-links:
+      repo_url: https://github.com/NASA-JPL-Teamtools-Studio/tts_dictionary_interface
+      branch: auto
+      docs_dir: docs
+  - tts-version-selector:
+      label: Version
+nav:
+  - Home: index.md
+  - Narrative: narrative.md
+  - API reference: api.md
