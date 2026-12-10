@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Implementation Spec: SemanticDictionary Node Caching - tts_dictionary_interface</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Implementation Spec: SemanticDictionary Node Caching";
+        var mkdocs_page_input_path = "semantic_dictionary_cache_spec.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+<meta name="tts-page-url" content="semantic_dictionary_cache_spec/"></head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> tts_dictionary_interface
+        </a>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../narrative/">Narrative</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../api/">API reference</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">tts_dictionary_interface</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Implementation Spec: SemanticDictionary Node Caching</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="implementation-spec-semanticdictionary-node-caching">Implementation Spec: SemanticDictionary Node Caching</h1>
+<h2 id="overview">Overview</h2>
+<p>This specification outlines the implementation of a caching mechanism for <code>SemanticDictionary</code> to resolve performance issues caused by repeated XML parsing and XPath lookups.</p>
+<h2 id="design-decisions">Design Decisions</h2>
+<h3 id="1-cache-scope-and-lifecycle">1. Cache Scope and Lifecycle</h3>
+<ul>
+<li><strong>Scope</strong>: Session-scoped. Each <code>SemanticDictionary</code> instance will maintain its own private cache.</li>
+<li><strong>Lifecycle</strong>: The cache is created upon instantiation and lives for the duration of the object.</li>
+</ul>
+<h3 id="2-cache-mechanism">2. Cache Mechanism</h3>
+<ul>
+<li><strong>Type</strong>: A Python dictionary used as an LRU (Least Recently Used) cache.</li>
+<li><strong>Capacity</strong>: Bounded to 100 entries to prevent unbounded memory growth.</li>
+<li><strong>Concurrency</strong>: Non-thread-safe (to minimize overhead, per developer requirement).</li>
+</ul>
+<h3 id="3-keying-strategy">3. Keying Strategy</h3>
+<p>To avoid collisions between different lookup methods, the cache will use a composite key: <code>(lookup_type, lookup_value)</code>.
+| Method | <code>lookup_type</code> | <code>lookup_value</code> |
+|---|---|---|
+| <code>__getitem__</code> | <code>'getitem'</code> | The item ID (e.g., command stem) |
+| <code>__contains__</code> | <code>'getitem'</code> | The key being checked |
+| <code>__getattr__</code> | <code>'getattr'</code> | The attribute name |
+| <code>__iter__</code> | <code>'getitem'</code> | The item ID (from <code>ITEM_HUMAN_UNIQUE_IDS</code>) |</p>
+<h3 id="4-detailed-implementation-plan">4. Detailed Implementation Plan</h3>
+<h4 id="a-initialization">A. Initialization</h4>
+<p>Add <code>self._cache = collections.OrderedDict()</code> to <code>SemanticDictionary.__init__</code>.</p>
+<h4 id="b-__getitem__-and-__contains__">B. <code>__getitem__</code> and <code>__contains__</code></h4>
+<ul>
+<li>Check <code>self._cache.get(('getitem', item))</code>.</li>
+<li>If present, return/confirm.</li>
+<li>If absent:<ul>
+<li>Perform the existing XPath logic.</li>
+<li>If a result is found, wrap it in the appropriate <code>ITEM_CLASS</code>.</li>
+<li>Add to <code>self._cache</code> with key <code>('getitem', item)</code>.</li>
+<li>Maintain LRU order by moving the key to the end if it exists, or removing the oldest if size &gt; 100.</li>
+</ul>
+</li>
+</ul>
+<h4 id="c-__getattr__">C. <code>__getattr__</code></h4>
+<ul>
+<li>Check <code>self._cache.get(('getattr', attr))</code>.</li>
+<li>If present, return.</li>
+<li>If absent:<ul>
+<li>Perform existing logic.</li>
+<li>Store result in <code>self._cache</code> with key <code>('getattr', attr)</code>.</li>
+<li>Maintain LRU order.</li>
+</ul>
+</li>
+</ul>
+<h4 id="d-__iter__-and-__len__">D. <code>__iter__</code> and <code>__len__</code></h4>
+<ul>
+<li><code>__iter__</code> will implement "lazy population":<ul>
+<li>Iterate through <code>ITEM_XPATHS</code> and <code>ITEM_HUMAN_UNIQUE_IDS</code>.</li>
+<li>For each item, perform the wrap and store in <code>self._cache</code> using <code>('getitem', identifier)</code>.</li>
+</ul>
+</li>
+<li><code>__len__</code> will return the count of items in the <code>'getitem'</code> cache after the first iteration has completed, or a cached count.</li>
+</ul>
+<h4 id="e-invalidation">E. Invalidation</h4>
+<ul>
+<li>No explicit <code>refresh()</code> method will be implemented at this time, as per developer request.</li>
+</ul>
+<h2 id="verification-plan">Verification Plan</h2>
+<ol>
+<li><strong>Profiling</strong>: Run <code>profile_test.py</code> to confirm the speedup factor (expected &gt;10x for subsequent accesses).</li>
+<li><strong>Correctness</strong>: Ensure <code>__getitem__</code>, <code>__getattr__</code>, <code>__contains__</code>, and <code>__iter__</code> all return correct, consistent data.</li>
+</ol>
+<hr />
+<p><a href="https://github.com/NASA-JPL-Teamtools-Studio/tts_dictionary_interface/blob/muszynsk/tts_dictionary_interface-ci-docs/docs/semantic_dictionary_cache_spec.md" target="_blank" rel="noopener noreferrer">Edit/Comment on GitHub</a></p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+<style>
+.tts-version-selector { margin: 0.75em 0.809em; }
+.tts-version-selector label { display: block; font-size: 80%; color: #d9d9d9; margin-bottom: 0.25em; }
+.tts-version-selector select { width: 100%; }
+</style>
+<script>
+(function () {
+  var meta = document.querySelector('meta[name="tts-page-url"]');
+  var mount = document.querySelector('.wy-side-nav-search');
+  if (!meta || !mount || typeof fetch !== 'function') return;
+  var pageUrl = meta.getAttribute('content');
+  var path = window.location.pathname;
+  if (pageUrl && path.slice(-pageUrl.length) !== pageUrl) return;
+  var refBase = pageUrl ? path.slice(0, path.length - pageUrl.length) : path;
+  var parts = refBase.replace(/\/$/, '').split('/');
+  var currentFolder = parts.pop();
+  var rootUrl = parts.join('/') + '/';
+
+  fetch(rootUrl + 'manifest.json').then(function (response) {
+    if (!response.ok) throw new Error('no manifest');
+    return response.json();
+  }).then(function (manifest) {
+    var folders = Object.keys(manifest).sort(function (a, b) {
+      return manifest[a].ref.localeCompare(manifest[b].ref);
+    });
+    if (folders.indexOf(currentFolder) === -1) return;
+
+    var wrapper = document.createElement('div');
+    wrapper.className = 'tts-version-selector';
+    var label = document.createElement('label');
+    label.textContent = "Version";
+    var select = document.createElement('select');
+    select.setAttribute('aria-label', "Version");
+    folders.forEach(function (folder) {
+      var option = document.createElement('option');
+      option.value = folder;
+      option.textContent = manifest[folder].ref;
+      option.selected = folder === currentFolder;
+      select.appendChild(option);
+    });
+    select.addEventListener('change', function () {
+      var folder = select.value;
+      var indexUrl = rootUrl + folder + '/';
+      var target = indexUrl + pageUrl;
+      fetch(target, { method: 'HEAD' }).then(function (response) {
+        window.location.href = response.ok ? target : indexUrl;
+      }, function () {
+        window.location.href = indexUrl;
+      });
+    });
+    wrapper.appendChild(label);
+    wrapper.appendChild(select);
+    mount.appendChild(wrapper);
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

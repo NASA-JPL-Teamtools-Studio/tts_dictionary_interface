@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Agent skills - tts_dictionary_interface</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Agent skills";
+        var mkdocs_page_input_path = "agents/README.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+<meta name="tts-page-url" content="agents/"></head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> tts_dictionary_interface
+        </a>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../narrative/">Narrative</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../api/">API reference</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">tts_dictionary_interface</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Agent skills</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="agent-skills">Agent skills</h1>
+<p>Canonical engineering-skill conventions and the cross-repo dependency map live in
+<code>tts_core/teamtools_documentation/docs/agents/</code>. This repo holds only the
+per-repo instance data a skill needs locally.</p>
+<ul>
+<li><strong>Issue tracker:</strong> GitHub Issues at <code>github.com/NASA-JPL-Teamtools-Studio/tts_dictionary_interface</code>
+  (host <code>github.com</code>, <code>-R NASA-JPL-Teamtools-Studio/tts_dictionary_interface</code>).
+  <em>If a skill needs more, see <code>teamtools_documentation/docs/agents/issue-tracker-github-ghe.md</code>.</em></li>
+<li><strong>Adapts:</strong> <code>unknown</code></li>
+<li><strong>Triage labels:</strong> default vocabulary (see <code>teamtools_documentation/docs/agents/triage-labels.md</code>)</li>
+<li><strong>Domain context:</strong> repo-specific domain language is in this repo's <code>CONTEXT.md</code>.</li>
+<li><strong>Ownership:</strong> public</li>
+</ul>
+<hr />
+<p><a href="https://github.com/NASA-JPL-Teamtools-Studio/tts_dictionary_interface/blob/muszynsk/tts_dictionary_interface-ci-docs/docs/agents/README.md" target="_blank" rel="noopener noreferrer">Edit/Comment on GitHub</a></p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+<style>
+.tts-version-selector { margin: 0.75em 0.809em; }
+.tts-version-selector label { display: block; font-size: 80%; color: #d9d9d9; margin-bottom: 0.25em; }
+.tts-version-selector select { width: 100%; }
+</style>
+<script>
+(function () {
+  var meta = document.querySelector('meta[name="tts-page-url"]');
+  var mount = document.querySelector('.wy-side-nav-search');
+  if (!meta || !mount || typeof fetch !== 'function') return;
+  var pageUrl = meta.getAttribute('content');
+  var path = window.location.pathname;
+  if (pageUrl && path.slice(-pageUrl.length) !== pageUrl) return;
+  var refBase = pageUrl ? path.slice(0, path.length - pageUrl.length) : path;
+  var parts = refBase.replace(/\/$/, '').split('/');
+  var currentFolder = parts.pop();
+  var rootUrl = parts.join('/') + '/';
+
+  fetch(rootUrl + 'manifest.json').then(function (response) {
+    if (!response.ok) throw new Error('no manifest');
+    return response.json();
+  }).then(function (manifest) {
+    var folders = Object.keys(manifest).sort(function (a, b) {
+      return manifest[a].ref.localeCompare(manifest[b].ref);
+    });
+    if (folders.indexOf(currentFolder) === -1) return;
+
+    var wrapper = document.createElement('div');
+    wrapper.className = 'tts-version-selector';
+    var label = document.createElement('label');
+    label.textContent = "Version";
+    var select = document.createElement('select');
+    select.setAttribute('aria-label', "Version");
+    folders.forEach(function (folder) {
+      var option = document.createElement('option');
+      option.value = folder;
+      option.textContent = manifest[folder].ref;
+      option.selected = folder === currentFolder;
+      select.appendChild(option);
+    });
+    select.addEventListener('change', function () {
+      var folder = select.value;
+      var indexUrl = rootUrl + folder + '/';
+      var target = indexUrl + pageUrl;
+      fetch(target, { method: 'HEAD' }).then(function (response) {
+        window.location.href = response.ok ? target : indexUrl;
+      }, function () {
+        window.location.href = indexUrl;
+      });
+    });
+    wrapper.appendChild(label);
+    wrapper.appendChild(select);
+    mount.appendChild(wrapper);
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

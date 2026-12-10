@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>API reference - tts_dictionary_interface</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "API reference";
+        var mkdocs_page_input_path = "api.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+<meta name="tts-page-url" content="api/"></head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> tts_dictionary_interface
+        </a>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../narrative/">Narrative</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">API reference</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#base">base</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.base">base</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.base.BaseSemanticDictionary">BaseSemanticDictionary</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.base.BaseSemanticDictionary.__init__">__init__</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.base.BaseSemanticDictionary.resolve_attr_value">resolve_attr_value</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.base.BaseSemanticDictionary.select">select</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.base.DictionaryAttributeError">DictionaryAttributeError</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.base.XMLSemanticDictionary">XMLSemanticDictionary</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.base.XMLSemanticDictionary.xpath">xpath</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#contracts">contracts</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.contracts">contracts</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.contracts.ApidContract">ApidContract</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.contracts.ArgumentContract">ArgumentContract</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.ArgumentContract.length">length</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.ArgumentContract.max">max</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.ArgumentContract.min">min</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.ArgumentContract.name">name</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.ArgumentContract.units">units</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.contracts.ChannelContract">ChannelContract</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.ChannelContract.channel_id">channel_id</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.ChannelContract.channel_name">channel_name</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.ChannelContract.measurement_id">measurement_id</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.ChannelContract.module">module</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.ChannelContract.opscat">opscat</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.ChannelContract.type">type</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.contracts.CommandContract">CommandContract</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.CommandContract.args">args</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.CommandContract.opcode">opcode</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.CommandContract.opscat">opscat</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.CommandContract.stem">stem</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.contracts.EnumTableContract">EnumTableContract</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.contracts.EnumValueContract">EnumValueContract</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.contracts.EvrArgumentContract">EvrArgumentContract</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.contracts.EvrContract">EvrContract</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.EvrContract.message">message</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.EvrContract.name">name</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.contracts.EvrContract.severity">severity</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tree">tree</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.tree">tree</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.tree.TreeSemanticDictionary">TreeSemanticDictionary</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.tree.TreeSemanticDictionary.path">path</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.tree.TreeSemanticDictionary.select">select</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.tree.select">select</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#loader">loader</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.ait.loader">loader</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.ait.loader.AitYamlDictionary">AitYamlDictionary</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.ait.loader.IncludeLoader">IncludeLoader</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_dictionary_interface.ait.loader.IncludeLoader.__init__">__init__</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_dictionary_interface.ait.loader.load_yaml">load_yaml</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">tts_dictionary_interface</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">API reference</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="api-reference">API reference</h1>
+<h2 id="base">base</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_dictionary_interface.base"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_dictionary_interface.base.BaseSemanticDictionary" class="doc doc-heading">
+            <code>BaseSemanticDictionary</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A generic base for reading structured dictionaries (XML, YAML, JSON)
+using a declarative mapping of paths to attributes and items.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_dictionary_interface.base.BaseSemanticDictionary.__init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__init__</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">document</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Args:
+    source: Version string, file path, or pre-parsed node.
+    document: Root node of the parent document (for cross-document resolution).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_dictionary_interface.base.BaseSemanticDictionary.resolve_attr_value" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">resolve_attr_value</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">attr_class</span><span class="p">,</span> <span class="n">item_instance</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Convert a raw node/value into the final attribute value.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_dictionary_interface.base.BaseSemanticDictionary.select" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">select</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">filters</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return a list of nodes matching the path and optional filters.
+filters: {attr_name: value}</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_dictionary_interface.base.DictionaryAttributeError" class="doc doc-heading">
+            <code>DictionaryAttributeError</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="AttributeError">AttributeError</span></code></p>
+
+
+
+        <p>Raised when a single-valued attribute configured in ATTR_PATHS resolves
+to zero elements against the underlying dictionary.</p>
+
+
+
+
+
+
+
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_dictionary_interface.base.XMLSemanticDictionary" class="doc doc-heading">
+            <code>XMLSemanticDictionary</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="BaseSemanticDictionary (tts_dictionary_interface.base.BaseSemanticDictionary)" href="#tts_dictionary_interface.base.BaseSemanticDictionary">BaseSemanticDictionary</a></code></p>
+
+
+
+        <p>XML implementation of the Semantic Interface.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_dictionary_interface.base.XMLSemanticDictionary.xpath" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">xpath</span><span class="p">(</span><span class="n">xpath</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Run a raw XPath query against the root element of the dictionary.
+A passthrough to <code>self.node.xpath()</code>.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="contracts">contracts</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_dictionary_interface.contracts"></a>
+    <div class="doc doc-contents first">
+
+        <p>Shared, format-agnostic attribute contracts for Command/Argument/Channel/EVR
+objects, satisfied via multiple inheritance by any dictionary engine's
+concrete classes (XML/AMPCS, JSON/F-Prime, YAML/AIT, ...).</p>
+<p>Why this exists: without a shared contract, each engine's Command/Channel/EVR
+classes could drift into incompatible shapes with nothing to stop it.</p>
+<p>How "required but not yet implemented" works:</p>
+<pre><code>A contract-required attribute that a concrete class doesn't actually
+implement must raise NotImplementedError -- but only when that specific
+attribute is accessed, never at class definition or instantiation time.
+
+For engines that implement attributes as *real* properties (e.g. a
+hand-written JSON engine), this falls out for free: Python's normal
+attribute lookup finds the concrete class's own property in its __dict__
+before it ever consults a mixin base class, so the contract's
+placeholder is simply never reached.
+
+For engines that resolve attributes *dynamically* (e.g. AMPCS's
+SemanticDictionary.__getattr__, which resolves attributes from
+ATTR_XPATHS at access time rather than declaring them as properties),
+there's nothing in the class's __dict__ to shadow the contract's
+placeholder property -- so the placeholder would normally win and raise
+immediately, without ever giving the dynamic resolver a chance. To avoid
+that, every contract placeholder explicitly defers to the instance's own
+__getattr__ (if it defines one) before concluding the attribute isn't
+implemented at all.
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_dictionary_interface.contracts.ApidContract" class="doc doc-heading">
+            <code>ApidContract</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Contract for an application packet identifier definition.</p>
+<p>Required: apid, name, format, title, description, module, opscat.
+Optional: recorded, downlink_info.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_dictionary_interface.contracts.ArgumentContract" class="doc doc-heading">
+            <code>ArgumentContract</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Contract for a single Command argument.</p>
+<p>Required: name, length.
+Optional: units, min, max -- some argument types (enumerated, string,
+repeat-block arguments) have no native concept of engineering units or
+numeric range; those resolve to None rather than raising.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.ArgumentContract.length" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">length</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the argument length.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.ArgumentContract.max" class="doc doc-heading">
+            <code class="highlight language-python"><span class="nb">max</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the maximum value if defined.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.ArgumentContract.min" class="doc doc-heading">
+            <code class="highlight language-python"><span class="nb">min</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the minimum value if defined.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.ArgumentContract.name" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">name</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the argument name.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.ArgumentContract.units" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">units</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the argument units if defined.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_dictionary_interface.contracts.ChannelContract" class="doc doc-heading">
+            <code>ChannelContract</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Contract for a single Channel (telemetry point) definition.</p>
+<p>Required: channel_id and/or channel_name (either usable as the
+dictionary's <strong>getitem</strong> key), opscat, type.
+Optional: module, measurement_id -- not every format has a distinct
+module concept separate from opscat (F-Prime, AIT), or a per-channel
+packet/measurement ID (F-Prime); those resolve to None rather than
+raising.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.ChannelContract.channel_id" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">channel_id</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the channel ID.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.ChannelContract.channel_name" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">channel_name</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the channel name.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.ChannelContract.measurement_id" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">measurement_id</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the measurement ID if defined.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.ChannelContract.module" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">module</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the channel module if defined.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.ChannelContract.opscat" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">opscat</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the channel opscat.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.ChannelContract.type" class="doc doc-heading">
+            <code class="highlight language-python"><span class="nb">type</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the channel type.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_dictionary_interface.contracts.CommandContract" class="doc doc-heading">
+            <code>CommandContract</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Contract for a single Command definition.</p>
+<p>Required: stem (also usable as the dictionary's <strong>getitem</strong> key),
+opcode, opscat, args (an iterable of ArgumentContract-satisfying
+objects).</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.CommandContract.args" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">args</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the command arguments.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.CommandContract.opcode" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">opcode</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the command opcode.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.CommandContract.opscat" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">opscat</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the command opscat.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.CommandContract.stem" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">stem</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the command stem.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_dictionary_interface.contracts.EnumTableContract" class="doc doc-heading">
+            <code>EnumTableContract</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Contract for a named enumeration table.</p>
+<p>Required: name, values.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_dictionary_interface.contracts.EnumValueContract" class="doc doc-heading">
+            <code>EnumValueContract</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Contract for one value in an enumeration table.</p>
+<p>Required: name, value.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_dictionary_interface.contracts.EvrArgumentContract" class="doc doc-heading">
+            <code>EvrArgumentContract</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Contract for an argument interpolated into an EVR message.</p>
+<p>Required: name.
+Optional: type, length, enum.</p>
+<p>EVR arguments are deliberately separate from command arguments because
+their metadata describes message interpolation, not command encoding.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_dictionary_interface.contracts.EvrContract" class="doc doc-heading">
+            <code>EvrContract</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Contract for a single EVR (event record) definition.</p>
+<p>Required: name, message, severity.</p>
+<p>severity is required at the contract level even though some formats
+(AIT) have no native severity concept at all -- severity is too
+important a concept on missions that do use it to quietly downgrade
+contract-wide. Formats without it are expected to explicitly implement
+<code>severity</code> returning None and document that as a known limitation,
+rather than being contractually exempted from having it.</p>
+<p>message returns the raw, unformatted template string for every format
+-- no parameter substitution against live telemetry values.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.EvrContract.message" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">message</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the EVR message template.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.EvrContract.name" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">name</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the EVR name.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_dictionary_interface.contracts.EvrContract.severity" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">severity</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the EVR severity.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="tree">tree</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_dictionary_interface.tree"></a>
+    <div class="doc doc-contents first">
+
+        <p>A generic base for reading any dict/list-tree-shaped dictionary format
+(YAML, and in principle JSON) the same way <code>base.SemanticDictionary</code> reads
+XML: declarative <code>ATTR_PATHS</code>/<code>ITEM_PATHS</code>/<code>ITEM_CLASSES</code>/
+<code>ITEM_HUMAN_UNIQUE_IDS</code> configuration, resolved at attribute-access time
+against a small path-query language instead of XPath.</p>
+<p>This class is not specific to any one mission or dictionary flavor (AIT,
+FSS, or otherwise) -- exactly like <code>SemanticDictionary</code> works for any XML
+document regardless of where its nodes live, <code>TreeSemanticDictionary</code>
+works for any dict/list document regardless of where its keys live. All
+mission-specific knowledge (what the packets/fields/commands are actually
+called) belongs in a concrete subclass's <code>ATTR_PATHS</code>/<code>ITEM_PATHS</code>
+configuration, not in this module.</p>
+<p>Path language (deliberately small, mirrors the subset of XPath that
+<code>SemanticDictionary</code> actually uses):</p>
+<pre><code>"a/b"            -- descend into key "a", then key "b"
+"a[k="v"]"      -- descend into key "a", keep only items where
+                      item["k"] == "v" (compared as strings)
+"."              -- the current node's own list elements (or the node
+                      itself, if it isn't a list) -- used when items
+                      live directly at the root of a document (e.g. a
+                      flat top-level list of EVRs), which has no
+                      XPath equivalent since XML documents always have
+                      a single root element to descend from.
+</code></pre>
+<p>Every step, and the path as a whole, always resolves to a list, exactly
+like XPath -- callers can't tell from the return type alone whether zero,
+one, or many things matched.</p>
+<p>Cross-document resolution:</p>
+<pre><code>An item constructed by `TreeSemanticDictionary.__getitem__`/
+`__iter__` is handed a `.document` attribute -- the root node of the
+top-level document it was ultimately constructed from, regardless of
+how many `ITEM_PATHS` levels deep it was nested. This is what lets an
+`ATTR_PATHS` value-transform callable resolve a query against some
+*other* top-level section of the document, not just the node it
+itself was matched from -- the general primitive any "type table" /
+"lookup table" tree format needs (e.g. F-Prime's per-field `type`
+indirecting into a separate top-level `typeDefinitions` array by
+`qualifiedName`, rather than embedding the full type definition
+inline).
+
+Calling convention: an `ATTR_PATHS` entry's value-transform callable
+(`config[1]`, historically written as a single-argument
+`lambda node: ...`) may optionally accept a second positional
+argument -- the constructed item itself (`self`) -- in which case
+it's called as `func(value, item)` instead of `func(value)`. Use
+`item.document` inside the callable to run a fresh `select()` (or any
+other lookup) against the whole document. Whether a given callable
+opts in is detected automatically via `_accepts_document_arg`
+(signature introspection) -- no explicit flag is needed in
+`ATTR_PATHS` itself, and every pre-existing single-argument callable
+keeps working completely unchanged.
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_dictionary_interface.tree.TreeSemanticDictionary" class="doc doc-heading">
+            <code>TreeSemanticDictionary</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="BaseSemanticDictionary (tts_dictionary_interface.base.BaseSemanticDictionary)" href="#tts_dictionary_interface.base.BaseSemanticDictionary">BaseSemanticDictionary</a></code></p>
+
+
+
+        <p>The dict/list-tree analog of <code>SemanticDictionary</code>. See module
+docstring for the path language, and <code>SemanticDictionary</code> for the
+concepts (<code>ATTR_PATHS</code>/<code>ITEM_PATHS</code>/<code>ITEM_CLASSES</code>/
+<code>ITEM_HUMAN_UNIQUE_IDS</code>) this mirrors.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_dictionary_interface.tree.TreeSemanticDictionary.path" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Run a raw path query against this node. See module docstring.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_dictionary_interface.tree.TreeSemanticDictionary.select" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">select</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">filters</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Resolve a path against a dict/list tree.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_dictionary_interface.tree.select" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">select</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Resolve a path (see module docstring) against a dict/list tree,
+always returning a list of matches.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="loader">loader</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_dictionary_interface.ait.loader"></a>
+    <div class="doc doc-contents first">
+
+        <p>PyYAML loading support for AIT-core-style dictionaries (<code>!Packet</code>/<code>!Field</code>/
+<code>!Command</code>/<code>!Argument</code>/<code>!EVR</code>, and similar mission-specific tags such as
+<code>!Fixed</code>).</p>
+<p>Two responsibilities, per design decisions made while grilling issue #21:</p>
+<ol>
+<li>
+<p>Every AIT-core tag is treated as a no-op: a tagged mapping/sequence/
+   scalar loads as a plain dict/list/str, ignoring AIT-core's own Python
+   tag semantics entirely. This keeps the engine free of any dependency
+   on the <code>ait-core</code> package.</p>
+</li>
+<li>
+<p><code>!include &lt;relative-path&gt;</code> is a real, resolved directive: the
+   referenced file is loaded (relative to the <em>including</em> file's own
+   directory, never a shared root or the process's cwd) and spliced in
+   as if its contents had been written inline. This mirrors the real
+   oco3mos dictionaries, where each FSW-version directory's <code>tlm.yaml</code> is
+   just a manifest of <code>!include</code> pointers at its own sibling files.
+   Includes may nest to any depth -- resolution is always relative to
+   whichever file directly contains the <code>!include</code>.</p>
+</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_dictionary_interface.ait.loader.AitYamlDictionary" class="doc doc-heading">
+            <code>AitYamlDictionary</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="TreeSemanticDictionary (tts_dictionary_interface.tree.TreeSemanticDictionary)" href="#tts_dictionary_interface.tree.TreeSemanticDictionary">TreeSemanticDictionary</a></code></p>
+
+
+
+        <p>TreeSemanticDictionary for AIT-flavored YAML files.</p>
+<p>It resolves !include directives via load_yaml and flattens the result
+into a single flat list, so documents assembled from nested includes
+behave like one flat list of items.</p>
+<p>Concrete subclasses set DICTIONARY_FILENAME so that source arguments
+resolved against DICTIONARY_MODULE know which file to load.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_dictionary_interface.ait.loader.IncludeLoader" class="doc doc-heading">
+            <code>IncludeLoader</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="yaml.SafeLoader">SafeLoader</span></code></p>
+
+
+
+        <p>YAML loader that resolves !include relative to the including file.</p>
+<p>It treats every other custom tag as a no-op, loading nodes as plain
+dict/list/scalar values.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_dictionary_interface.ait.loader.IncludeLoader.__init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__init__</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Initialize the IncludeLoader with the current file's directory.</p>
+<p>The root directory is used to resolve <code>!include</code> paths relative
+to the including file.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_dictionary_interface.ait.loader.load_yaml" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">load_yaml</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Load an AIT-core-style YAML dictionary file.</p>
+<p>Includes are resolved recursively relative to each including file's
+own directory, and all other custom tags are ignored.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><hr />
+<p><a href="https://github.com/NASA-JPL-Teamtools-Studio/tts_dictionary_interface/blob/muszynsk/tts_dictionary_interface-ci-docs/docs/api.md" target="_blank" rel="noopener noreferrer">Edit/Comment on GitHub</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../narrative/" class="btn btn-neutral float-left" title="Narrative"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../narrative/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+<style>
+.tts-version-selector { margin: 0.75em 0.809em; }
+.tts-version-selector label { display: block; font-size: 80%; color: #d9d9d9; margin-bottom: 0.25em; }
+.tts-version-selector select { width: 100%; }
+</style>
+<script>
+(function () {
+  var meta = document.querySelector('meta[name="tts-page-url"]');
+  var mount = document.querySelector('.wy-side-nav-search');
+  if (!meta || !mount || typeof fetch !== 'function') return;
+  var pageUrl = meta.getAttribute('content');
+  var path = window.location.pathname;
+  if (pageUrl && path.slice(-pageUrl.length) !== pageUrl) return;
+  var refBase = pageUrl ? path.slice(0, path.length - pageUrl.length) : path;
+  var parts = refBase.replace(/\/$/, '').split('/');
+  var currentFolder = parts.pop();
+  var rootUrl = parts.join('/') + '/';
+
+  fetch(rootUrl + 'manifest.json').then(function (response) {
+    if (!response.ok) throw new Error('no manifest');
+    return response.json();
+  }).then(function (manifest) {
+    var folders = Object.keys(manifest).sort(function (a, b) {
+      return manifest[a].ref.localeCompare(manifest[b].ref);
+    });
+    if (folders.indexOf(currentFolder) === -1) return;
+
+    var wrapper = document.createElement('div');
+    wrapper.className = 'tts-version-selector';
+    var label = document.createElement('label');
+    label.textContent = "Version";
+    var select = document.createElement('select');
+    select.setAttribute('aria-label', "Version");
+    folders.forEach(function (folder) {
+      var option = document.createElement('option');
+      option.value = folder;
+      option.textContent = manifest[folder].ref;
+      option.selected = folder === currentFolder;
+      select.appendChild(option);
+    });
+    select.addEventListener('change', function () {
+      var folder = select.value;
+      var indexUrl = rootUrl + folder + '/';
+      var target = indexUrl + pageUrl;
+      fetch(target, { method: 'HEAD' }).then(function (response) {
+        window.location.href = response.ok ? target : indexUrl;
+      }, function () {
+        window.location.href = indexUrl;
+      });
+    });
+    wrapper.appendChild(label);
+    wrapper.appendChild(select);
+    mount.appendChild(wrapper);
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

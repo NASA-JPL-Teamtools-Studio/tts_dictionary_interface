@@ -1,0 +1,19 @@
+{
+  "python": "3.12",
+  "tests": {
+    "passed": 70,
+    "skipped": 0,
+    "failed": 0
+  },
+  "coverage": {
+    "percent": 92.64
+  },
+  "bandit": {
+    "high": 0,
+    "medium": 2,
+    "low": 134
+  },
+  "pip_audit": {
+    "vulnerabilities": 0
+  }
+}

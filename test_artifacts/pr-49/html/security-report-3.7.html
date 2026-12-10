@@ -1,0 +1,3534 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+    Bandit Report
+</title>
+
+<style>
+
+html * {
+    font-family: "Arial", sans-serif;
+}
+
+pre {
+    font-family: "Monaco", monospace;
+}
+
+.bordered-box {
+    border: 1px solid black;
+    padding-top:.5em;
+    padding-bottom:.5em;
+    padding-left:1em;
+}
+
+.metrics-box {
+    font-size: 1.1em;
+    line-height: 130%;
+}
+
+.metrics-title {
+    font-size: 1.5em;
+    font-weight: 500;
+    margin-bottom: .25em;
+}
+
+.issue-description {
+    font-size: 1.3em;
+    font-weight: 500;
+}
+
+.candidate-issues {
+    margin-left: 2em;
+    border-left: solid 1px; LightGray;
+    padding-left: 5%;
+    margin-top: .2em;
+    margin-bottom: .2em;
+}
+
+.issue-block {
+    border: 1px solid LightGray;
+    padding-left: .5em;
+    padding-top: .5em;
+    padding-bottom: .5em;
+    margin-bottom: .5em;
+}
+
+.issue-sev-high {
+    background-color: Pink;
+}
+
+.issue-sev-medium {
+    background-color: NavajoWhite;
+}
+
+.issue-sev-low {
+    background-color: LightCyan;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="metrics">
+    <div class="metrics-box bordered-box">
+        <div class="metrics-title">
+            Metrics:<br>
+        </div>
+        Total lines of code: <span id="loc">1524</span><br>
+        Total lines skipped (#nosec): <span id="nosec">0</span>
+    </div>
+</div>
+
+
+
+
+<br>
+<div id="results">
+    
+<div id="issue-0">
+<div class="issue-block issue-sev-medium">
+    <b>yaml_load: </b> Use of unsafe yaml load. Allows instantiation of arbitrary objects. Consider yaml.safe_load().<br>
+    <b>Test ID:</b> B506<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/20.html" target="_blank">CWE-20</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/ait/loader.py" target="_blank">src/tts_dictionary_interface/ait/loader.py</a><br>
+    <b>Line number: </b>53<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b506_yaml_load.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b506_yaml_load.html</a><br>
+
+<div class="code">
+<pre>
+52	    with open(path, &#x27;r&#x27;) as f:
+53	        return yaml.load(f, IncludeLoader)
+54	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-1">
+<div class="issue-block issue-sev-medium">
+    <b>yaml_load: </b> Use of unsafe yaml load. Allows instantiation of arbitrary objects. Consider yaml.safe_load().<br>
+    <b>Test ID:</b> B506<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/20.html" target="_blank">CWE-20</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/ait/loader.py" target="_blank">src/tts_dictionary_interface/ait/loader.py</a><br>
+    <b>Line number: </b>82<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b506_yaml_load.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b506_yaml_load.html</a><br>
+
+<div class="code">
+<pre>
+81	    with open(path, &#x27;r&#x27;) as f:
+82	        return yaml.load(f, IncludeLoader)
+83	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-2">
+<div class="issue-block issue-sev-low">
+    <b>blacklist: </b> Using etree to parse untrusted XML data is known to be vulnerable to XML attacks. Replace etree with the equivalent defusedxml package.<br>
+    <b>Test ID:</b> B410<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/20.html" target="_blank">CWE-20</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/base.py" target="_blank">src/tts_dictionary_interface/base.py</a><br>
+    <b>Line number: </b>4<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_imports.html#b410-import-lxml" target="_blank">https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_imports.html#b410-import-lxml</a><br>
+
+<div class="code">
+<pre>
+3	from collections import OrderedDict
+4	from lxml import etree
+5	
+6	try:
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-3">
+<div class="issue-block issue-sev-medium">
+    <b>blacklist: </b> Using lxml.etree.parse to parse untrusted XML data is known to be vulnerable to XML attacks. Replace lxml.etree.parse with its defusedxml equivalent function.<br>
+    <b>Test ID:</b> B320<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/20.html" target="_blank">CWE-20</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/base.py" target="_blank">src/tts_dictionary_interface/base.py</a><br>
+    <b>Line number: </b>315<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree" target="_blank">https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree</a><br>
+
+<div class="code">
+<pre>
+314	                with as_file(traversable_path) as xml_path:
+315	                    return etree.parse(str(xml_path)).getroot()
+316	            except Exception as e:
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-4">
+<div class="issue-block issue-sev-medium">
+    <b>blacklist: </b> Using lxml.etree.parse to parse untrusted XML data is known to be vulnerable to XML attacks. Replace lxml.etree.parse with its defusedxml equivalent function.<br>
+    <b>Test ID:</b> B320<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/20.html" target="_blank">CWE-20</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/base.py" target="_blank">src/tts_dictionary_interface/base.py</a><br>
+    <b>Line number: </b>319<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree" target="_blank">https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree</a><br>
+
+<div class="code">
+<pre>
+318	
+319	        return etree.parse(source_str).getroot()
+320	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-5">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_ait_loader.py" target="_blank">src/tts_dictionary_interface/test/test_ait_loader.py</a><br>
+    <b>Line number: </b>11<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+10	    names = [packet[&#x27;name&#x27;] for packet in _flatten(data)]
+11	    assert &#x27;TOP_LEVEL_PACKET&#x27; in names
+12	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-6">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_ait_loader.py" target="_blank">src/tts_dictionary_interface/test/test_ait_loader.py</a><br>
+    <b>Line number: </b>23<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+22	    names = [packet[&#x27;name&#x27;] for packet in _flatten(data)]
+23	    assert &#x27;MID_LEVEL_PACKET&#x27; in names
+24	    assert &#x27;LEAF_LEVEL_PACKET&#x27; in names
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-7">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_ait_loader.py" target="_blank">src/tts_dictionary_interface/test/test_ait_loader.py</a><br>
+    <b>Line number: </b>24<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+23	    assert &#x27;MID_LEVEL_PACKET&#x27; in names
+24	    assert &#x27;LEAF_LEVEL_PACKET&#x27; in names
+25	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-8">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_ait_loader.py" target="_blank">src/tts_dictionary_interface/test/test_ait_loader.py</a><br>
+    <b>Line number: </b>30<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+29	    names = [packet[&#x27;name&#x27;] for packet in _flatten(data)]
+30	    assert names == [&#x27;LEAF_LEVEL_PACKET&#x27;, &#x27;MID_LEVEL_PACKET&#x27;, &#x27;TOP_LEVEL_PACKET&#x27;]
+31	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-9">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_ait_loader.py" target="_blank">src/tts_dictionary_interface/test/test_ait_loader.py</a><br>
+    <b>Line number: </b>36<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+35	    packet = _flatten(data)[-1]
+36	    assert isinstance(packet, dict)
+37	    assert isinstance(packet[&#x27;fields&#x27;], list)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-10">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_ait_loader.py" target="_blank">src/tts_dictionary_interface/test/test_ait_loader.py</a><br>
+    <b>Line number: </b>37<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+36	    assert isinstance(packet, dict)
+37	    assert isinstance(packet[&#x27;fields&#x27;], list)
+38	    assert isinstance(packet[&#x27;fields&#x27;][0], dict)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-11">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_ait_loader.py" target="_blank">src/tts_dictionary_interface/test/test_ait_loader.py</a><br>
+    <b>Line number: </b>38<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+37	    assert isinstance(packet[&#x27;fields&#x27;], list)
+38	    assert isinstance(packet[&#x27;fields&#x27;][0], dict)
+39	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-12">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_ait_loader.py" target="_blank">src/tts_dictionary_interface/test/test_ait_loader.py</a><br>
+    <b>Line number: </b>44<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+43	    names = [packet[&#x27;name&#x27;] for packet in _flatten(data)]
+44	    assert names == [&#x27;CCSDS_HEADER&#x27;, &#x27;DEMOSAT_HK&#x27;]
+45	
+46	    hk_fields = {f[&#x27;name&#x27;]: f for f in _flatten(data)[1][&#x27;fields&#x27;]}
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-13">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_ait_loader.py" target="_blank">src/tts_dictionary_interface/test/test_ait_loader.py</a><br>
+    <b>Line number: </b>47<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+46	    hk_fields = {f[&#x27;name&#x27;]: f for f in _flatten(data)[1][&#x27;fields&#x27;]}
+47	    assert hk_fields[&#x27;battery_voltage&#x27;][&#x27;units&#x27;] == &#x27;Volts&#x27;
+48	    assert hk_fields[&#x27;heater_state&#x27;][&#x27;enum&#x27;] == {0: &#x27;OFF&#x27;, 1: &#x27;ON&#x27;}
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-14">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_ait_loader.py" target="_blank">src/tts_dictionary_interface/test/test_ait_loader.py</a><br>
+    <b>Line number: </b>48<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+47	    assert hk_fields[&#x27;battery_voltage&#x27;][&#x27;units&#x27;] == &#x27;Volts&#x27;
+48	    assert hk_fields[&#x27;heater_state&#x27;][&#x27;enum&#x27;] == {0: &#x27;OFF&#x27;, 1: &#x27;ON&#x27;}
+49	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-15">
+<div class="issue-block issue-sev-low">
+    <b>blacklist: </b> Using etree to parse untrusted XML data is known to be vulnerable to XML attacks. Replace etree with the equivalent defusedxml package.<br>
+    <b>Test ID:</b> B410<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/20.html" target="_blank">CWE-20</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>4<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_imports.html#b410-import-lxml" target="_blank">https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_imports.html#b410-import-lxml</a><br>
+
+<div class="code">
+<pre>
+3	from unittest.mock import MagicMock, patch
+4	from lxml import etree
+5	
+6	# --- MOCKING EXTERNAL DEPENDENCIES ---
+7	# We mock tts_utilities before importing the module to avoid ModuleNotFoundError
+8	sys.modules[&#x27;tts_utilities&#x27;] = MagicMock()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-16">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>82<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+81	        sd = SemanticDictionary(str(f))
+82	        assert isinstance(sd.etree, etree._Element)
+83	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-17">
+<div class="issue-block issue-sev-medium">
+    <b>blacklist: </b> Using lxml.etree.fromstring to parse untrusted XML data is known to be vulnerable to XML attacks. Replace lxml.etree.fromstring with its defusedxml equivalent function.<br>
+    <b>Test ID:</b> B320<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/20.html" target="_blank">CWE-20</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>85<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree" target="_blank">https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree</a><br>
+
+<div class="code">
+<pre>
+84	    def test_init_with_element(self, sample_xml):
+85	        root = etree.fromstring(sample_xml)
+86	        sd = SemanticDictionary(root)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-18">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>87<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+86	        sd = SemanticDictionary(root)
+87	        assert sd.etree == root
+88	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-19">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>99<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+98	        item = concrete_dict[&#x27;CMD_A&#x27;]
+99	        assert isinstance(item, CommandWrapper)
+100	        assert item.element.get(&#x27;opcode&#x27;) == &#x27;0x01&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-20">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>100<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+99	        assert isinstance(item, CommandWrapper)
+100	        assert item.element.get(&#x27;opcode&#x27;) == &#x27;0x01&#x27;
+101	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-21">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>105<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+104	        item = concrete_dict[&#x27;0x02&#x27;]
+105	        assert item.stem == &#x27;CMD_B&#x27;
+106	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-22">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>110<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+109	            _ = concrete_dict[&#x27;NON_EXISTENT&#x27;]
+110	        assert &quot;No elements found&quot; in str(excinfo.value)
+111	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-23">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>116<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+115	            _ = concrete_dict[&#x27;CMD_DUP&#x27;]
+116	        assert &quot;More than one element found&quot; in str(excinfo.value)
+117	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-24">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>123<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+122	        # &#x27;description&#x27; is mapped to .//Description text
+123	        assert concrete_dict.description == &quot;A test dictionary&quot;
+124	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-25">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>129<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+128	        arg = concrete_dict.all_args
+129	        assert isinstance(arg, etree._Element)
+130	        assert arg.get(&#x27;name&#x27;) == &#x27;arg1&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-26">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>130<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+129	        assert isinstance(arg, etree._Element)
+130	        assert arg.get(&#x27;name&#x27;) == &#x27;arg1&#x27;
+131	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-27">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>134<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+133	        # &#x27;version&#x27; is NOT in ATTR_XPATHS, so it should look at root attributes
+134	        assert concrete_dict.version == &quot;1.0&quot;
+135	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-28">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>141<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+140	        # Let&#x27;s try accessing a root attribute that doesn&#x27;t exist
+141	        assert concrete_dict.non_existent_attr is None
+142	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-29">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>157<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+156	
+157	        assert hasattr(concrete_dict, &#x27;broken&#x27;) is False
+158	        assert getattr(concrete_dict, &#x27;broken&#x27;, &#x27;default&#x27;) == &#x27;default&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-30">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>158<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+157	        assert hasattr(concrete_dict, &#x27;broken&#x27;) is False
+158	        assert getattr(concrete_dict, &#x27;broken&#x27;, &#x27;default&#x27;) == &#x27;default&#x27;
+159	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-31">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>165<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+164	
+165	        assert concrete_dict.broken_list == []
+166	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-32">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>173<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+172	        # We expect 4 commands total in the sample XML (CMD_A, CMD_B, and 2x CMD_DUP)
+173	        assert len(items) == 4
+174	        assert all(isinstance(x, CommandWrapper) for x in items)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-33">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>174<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+173	        assert len(items) == 4
+174	        assert all(isinstance(x, CommandWrapper) for x in items)
+175	        
+176	        stems = [x.stem for x in items]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-34">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>177<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+176	        stems = [x.stem for x in items]
+177	        assert &quot;CMD_A&quot; in stems
+178	        assert &quot;CMD_B&quot; in stems
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-35">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>178<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+177	        assert &quot;CMD_A&quot; in stems
+178	        assert &quot;CMD_B&quot; in stems
+179	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-36">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>184<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+183	        results = concrete_dict.xpath(&#x27;.//Command&#x27;)
+184	        assert len(results) == 4
+185	        assert isinstance(results[0], etree._Element)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-37">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_base.py" target="_blank">src/tts_dictionary_interface/test/test_base.py</a><br>
+    <b>Line number: </b>185<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+184	        assert len(results) == 4
+185	        assert isinstance(results[0], etree._Element)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-38">
+<div class="issue-block issue-sev-low">
+    <b>blacklist: </b> Using etree to parse untrusted XML data is known to be vulnerable to XML attacks. Replace etree with the equivalent defusedxml package.<br>
+    <b>Test ID:</b> B410<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/20.html" target="_blank">CWE-20</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>1<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_imports.html#b410-import-lxml" target="_blank">https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_imports.html#b410-import-lxml</a><br>
+
+<div class="code">
+<pre>
+1	from lxml import etree
+2	
+3	from tts_dictionary_interface.base import SemanticDictionary
+4	from tts_dictionary_interface.tree import TreeSemanticDictionary
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-39">
+<div class="issue-block issue-sev-medium">
+    <b>blacklist: </b> Using lxml.etree.fromstring to parse untrusted XML data is known to be vulnerable to XML attacks. Replace lxml.etree.fromstring with its defusedxml equivalent function.<br>
+    <b>Test ID:</b> B320<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/20.html" target="_blank">CWE-20</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>28<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree" target="_blank">https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree</a><br>
+
+<div class="code">
+<pre>
+27	
+28	    document = XMLDocument(etree.fromstring(b&#x27;&lt;Root&gt;&lt;Item name=&quot;one&quot;/&gt;&lt;/Root&gt;&#x27;))
+29	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-40">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>30<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+29	
+30	    assert &#x27;one&#x27; in document
+31	    first = document[&#x27;one&#x27;]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-41">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>32<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+31	    first = document[&#x27;one&#x27;]
+32	    assert document[&#x27;one&#x27;] is first
+33	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-42">
+<div class="issue-block issue-sev-medium">
+    <b>blacklist: </b> Using lxml.etree.fromstring to parse untrusted XML data is known to be vulnerable to XML attacks. Replace lxml.etree.fromstring with its defusedxml equivalent function.<br>
+    <b>Test ID:</b> B320<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/20.html" target="_blank">CWE-20</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>45<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree" target="_blank">https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree</a><br>
+
+<div class="code">
+<pre>
+44	    document = XMLDocument(
+45	        etree.fromstring(b&#x27;&lt;Root&gt;&lt;Item name=&quot;one&quot; opcode=&quot;0x1&quot;/&gt;&lt;/Root&gt;&#x27;)
+46	    )
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-43">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>49<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+48	    first = document[&#x27;one&#x27;]
+49	    assert document[&#x27;0x1&#x27;] is first
+50	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-44">
+<div class="issue-block issue-sev-medium">
+    <b>blacklist: </b> Using lxml.etree.fromstring to parse untrusted XML data is known to be vulnerable to XML attacks. Replace lxml.etree.fromstring with its defusedxml equivalent function.<br>
+    <b>Test ID:</b> B320<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/20.html" target="_blank">CWE-20</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>65<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree" target="_blank">https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree</a><br>
+
+<div class="code">
+<pre>
+64	    document = XMLDocument(
+65	        etree.fromstring(b&#x27;&lt;Root&gt;&lt;Description&gt;cached&lt;/Description&gt;&lt;/Root&gt;&#x27;)
+66	    )
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-45">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>68<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+67	
+68	    assert document.description == &#x27;cached&#x27;
+69	    assert document.description == &#x27;cached&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-46">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>69<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+68	    assert document.description == &#x27;cached&#x27;
+69	    assert document.description == &#x27;cached&#x27;
+70	    assert calls == [&#x27;cached&#x27;]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-47">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>70<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+69	    assert document.description == &#x27;cached&#x27;
+70	    assert calls == [&#x27;cached&#x27;]
+71	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-48">
+<div class="issue-block issue-sev-medium">
+    <b>blacklist: </b> Using lxml.etree.fromstring to parse untrusted XML data is known to be vulnerable to XML attacks. Replace lxml.etree.fromstring with its defusedxml equivalent function.<br>
+    <b>Test ID:</b> B320<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/20.html" target="_blank">CWE-20</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>82<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree" target="_blank">https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree</a><br>
+
+<div class="code">
+<pre>
+81	
+82	    root = etree.fromstring(
+83	        b&#x27;&lt;Root&gt;&lt;Item name=&quot;one&quot;/&gt;&lt;Item name=&quot;two&quot;/&gt;&lt;/Root&gt;&#x27;
+84	    )
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-49">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>89<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+88	
+89	    assert len(document) == 2
+90	    assert document[&#x27;one&#x27;] is items[0]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-50">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>90<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+89	    assert len(document) == 2
+90	    assert document[&#x27;one&#x27;] is items[0]
+91	    assert all(item.document is root for item in items)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-51">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>91<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+90	    assert document[&#x27;one&#x27;] is items[0]
+91	    assert all(item.document is root for item in items)
+92	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-52">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>100<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+99	
+100	    assert second is first
+101	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-53">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>106<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+105	
+106	    assert &#x27;one&#x27; in document
+107	    first = document[&#x27;one&#x27;]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-54">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>108<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+107	    first = document[&#x27;one&#x27;]
+108	    assert document[&#x27;one&#x27;] is first
+109	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-55">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>117<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+116	
+117	    assert len(document) == 3
+118	    assert second_iteration == first_iteration
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-56">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>118<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+117	    assert len(document) == 3
+118	    assert second_iteration == first_iteration
+119	    assert all(left is right for left, right in zip(first_iteration, second_iteration))
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-57">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>119<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+118	    assert second_iteration == first_iteration
+119	    assert all(left is right for left, right in zip(first_iteration, second_iteration))
+120	
+121	    large_document = CachedDocument([{&#x27;name&#x27;: str(i)} for i in range(101)])
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-58">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>123<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+122	    list(large_document)
+123	    assert len(large_document) == 101
+124	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-59">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>139<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+138	
+139	    assert document.selected == 0
+140	    next(iterator)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-60">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>141<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+140	    next(iterator)
+141	    assert document.selected == 1
+142	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-61">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>151<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+150	
+151	    assert document[&#x27;0&#x27;] is not first
+152	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-62">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>164<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+163	
+164	    assert item.value == &#x27;cached&#x27;
+165	    assert item.value == &#x27;cached&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-63">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>165<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+164	    assert item.value == &#x27;cached&#x27;
+165	    assert item.value == &#x27;cached&#x27;
+166	    assert calls == [&#x27;cached&#x27;]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-64">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_cache.py" target="_blank">src/tts_dictionary_interface/test/test_cache.py</a><br>
+    <b>Line number: </b>166<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+165	    assert item.value == &#x27;cached&#x27;
+166	    assert calls == [&#x27;cached&#x27;]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-65">
+<div class="issue-block issue-sev-low">
+    <b>blacklist: </b> Using etree to parse untrusted XML data is known to be vulnerable to XML attacks. Replace etree with the equivalent defusedxml package.<br>
+    <b>Test ID:</b> B410<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/20.html" target="_blank">CWE-20</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>8<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_imports.html#b410-import-lxml" target="_blank">https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_imports.html#b410-import-lxml</a><br>
+
+<div class="code">
+<pre>
+7	
+8	from lxml import etree
+9	
+10	from tts_dictionary_interface.base import SemanticDictionary
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-66">
+<div class="issue-block issue-sev-medium">
+    <b>blacklist: </b> Using lxml.etree.fromstring to parse untrusted XML data is known to be vulnerable to XML attacks. Replace lxml.etree.fromstring with its defusedxml equivalent function.<br>
+    <b>Test ID:</b> B320<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/20.html" target="_blank">CWE-20</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>27<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree" target="_blank">https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree</a><br>
+
+<div class="code">
+<pre>
+26	def channel_xml():
+27	    return etree.fromstring(
+28	        b&#x27;&lt;telemetry abbreviation=&quot;ABC-0001&quot; name=&quot;BATTERY_VOLTAGE&quot; type=&quot;float&quot;&gt;&#x27;
+29	        b&#x27;&lt;categories&gt;&lt;ops_category&gt;EPS&lt;/ops_category&gt;&lt;/categories&gt;&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-67">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>54<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+53	    chan = CompleteChannel(channel_xml)
+54	    assert chan.channel_id == &#x27;ABC-0001&#x27;
+55	    assert chan.channel_name == &#x27;BATTERY_VOLTAGE&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-68">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>55<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+54	    assert chan.channel_id == &#x27;ABC-0001&#x27;
+55	    assert chan.channel_name == &#x27;BATTERY_VOLTAGE&#x27;
+56	    assert chan.opscat == &#x27;EPS&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-69">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>56<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+55	    assert chan.channel_name == &#x27;BATTERY_VOLTAGE&#x27;
+56	    assert chan.opscat == &#x27;EPS&#x27;
+57	    assert chan.type == &#x27;float&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-70">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>57<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+56	    assert chan.opscat == &#x27;EPS&#x27;
+57	    assert chan.type == &#x27;float&#x27;
+58	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-71">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>62<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+61	    chan = CompleteChannel(channel_xml)
+62	    assert chan.module is None
+63	    assert chan.measurement_id is None
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-72">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>63<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+62	    assert chan.module is None
+63	    assert chan.measurement_id is None
+64	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-73">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>70<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+69	    # Implemented attributes still resolve normally.
+70	    assert chan.channel_id == &#x27;ABC-0001&#x27;
+71	    assert chan.opscat == &#x27;EPS&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-74">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>71<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+70	    assert chan.channel_id == &#x27;ABC-0001&#x27;
+71	    assert chan.opscat == &#x27;EPS&#x27;
+72	
+73	    # The unimplemented required attribute raises NotImplementedError,
+74	    # not at class definition/instantiation time, but only on access.
+75	    with pytest.raises(NotImplementedError):
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-75">
+<div class="issue-block issue-sev-medium">
+    <b>blacklist: </b> Using lxml.etree.fromstring to parse untrusted XML data is known to be vulnerable to XML attacks. Replace lxml.etree.fromstring with its defusedxml equivalent function.<br>
+    <b>Test ID:</b> B320<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/20.html" target="_blank">CWE-20</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>83<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree" target="_blank">https://bandit.readthedocs.io/en/1.7.4/blacklists/blacklist_calls.html#b313-b320-xml-bad-etree</a><br>
+
+<div class="code">
+<pre>
+82	    chan = IncompleteChannel(
+83	        etree.fromstring(b&#x27;&lt;telemetry abbreviation=&quot;X&quot; name=&quot;Y&quot;/&gt;&#x27;)
+84	    )
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-76">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>85<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+84	    )
+85	    assert chan is not None
+86	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-77">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>104<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+103	    arg = MinimalArgument(&#x27;vcdu_number&#x27;, 8)
+104	    assert arg.name == &#x27;vcdu_number&#x27;
+105	    assert arg.length == 8
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-78">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>105<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+104	    assert arg.name == &#x27;vcdu_number&#x27;
+105	    assert arg.length == 8
+106	    assert arg.units is None
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-79">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>106<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+105	    assert arg.length == 8
+106	    assert arg.units is None
+107	    assert arg.min is None
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-80">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>107<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+106	    assert arg.units is None
+107	    assert arg.min is None
+108	    assert arg.max is None
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-81">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>108<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+107	    assert arg.min is None
+108	    assert arg.max is None
+109	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-82">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>131<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+130	    cmd = MinimalCommand()
+131	    assert cmd.stem == &#x27;NO_OP&#x27;
+132	    assert cmd.opcode == &#x27;0x0001&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-83">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>132<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+131	    assert cmd.stem == &#x27;NO_OP&#x27;
+132	    assert cmd.opcode == &#x27;0x0001&#x27;
+133	    assert cmd.opscat == &#x27;CORE&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-84">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>133<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+132	    assert cmd.opcode == &#x27;0x0001&#x27;
+133	    assert cmd.opscat == &#x27;CORE&#x27;
+134	    assert cmd.args == []
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-85">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>134<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+133	    assert cmd.opscat == &#x27;CORE&#x27;
+134	    assert cmd.args == []
+135	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-86">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>153<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+152	    evr = MinimalEvr()
+153	    assert evr.name == &#x27;EVR_1&#x27;
+154	    assert evr.message == &#x27;The first evr&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-87">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>154<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+153	    assert evr.name == &#x27;EVR_1&#x27;
+154	    assert evr.message == &#x27;The first evr&#x27;
+155	    assert evr.severity is None
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-88">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>155<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+154	    assert evr.message == &#x27;The first evr&#x27;
+155	    assert evr.severity is None
+156	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-89">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>167<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+166	    evr = IncompleteEvr()
+167	    assert evr.name == &#x27;EVR_1&#x27;
+168	    with pytest.raises(NotImplementedError):
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-90">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>206<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+205	    apid = CompleteApid()
+206	    assert isinstance(apid, ApidContract)
+207	    assert apid.apid == 42
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-91">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>207<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+206	    assert isinstance(apid, ApidContract)
+207	    assert apid.apid == 42
+208	    assert apid.name == &#x27;CORE&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-92">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>208<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+207	    assert apid.apid == 42
+208	    assert apid.name == &#x27;CORE&#x27;
+209	    assert apid.format == &#x27;0x%04X&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-93">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>209<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+208	    assert apid.name == &#x27;CORE&#x27;
+209	    assert apid.format == &#x27;0x%04X&#x27;
+210	    assert apid.title == &#x27;Core packet&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-94">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>210<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+209	    assert apid.format == &#x27;0x%04X&#x27;
+210	    assert apid.title == &#x27;Core packet&#x27;
+211	    assert apid.description == &#x27;Core application packet&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-95">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>211<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+210	    assert apid.title == &#x27;Core packet&#x27;
+211	    assert apid.description == &#x27;Core application packet&#x27;
+212	    assert apid.module == &#x27;core&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-96">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>212<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+211	    assert apid.description == &#x27;Core application packet&#x27;
+212	    assert apid.module == &#x27;core&#x27;
+213	    assert apid.opscat == &#x27;CORE&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-97">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>213<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+212	    assert apid.module == &#x27;core&#x27;
+213	    assert apid.opscat == &#x27;CORE&#x27;
+214	    assert apid.recorded is None
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-98">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>214<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+213	    assert apid.opscat == &#x27;CORE&#x27;
+214	    assert apid.recorded is None
+215	    assert apid.downlink_info is None
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-99">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>215<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+214	    assert apid.recorded is None
+215	    assert apid.downlink_info is None
+216	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-100">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>238<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+237	    argument = CompleteEvrArgument()
+238	    assert isinstance(argument, EvrArgumentContract)
+239	    assert argument.name == &#x27;count&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-101">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>239<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+238	    assert isinstance(argument, EvrArgumentContract)
+239	    assert argument.name == &#x27;count&#x27;
+240	    assert argument.type is None
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-102">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>240<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+239	    assert argument.name == &#x27;count&#x27;
+240	    assert argument.type is None
+241	    assert argument.length is None
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-103">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>241<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+240	    assert argument.type is None
+241	    assert argument.length is None
+242	    assert argument.enum is None
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-104">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>242<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+241	    assert argument.length is None
+242	    assert argument.enum is None
+243	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-105">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>268<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+267	    value = CompleteEnumValue()
+268	    assert isinstance(table, EnumTableContract)
+269	    assert isinstance(value, EnumValueContract)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-106">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>269<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+268	    assert isinstance(table, EnumTableContract)
+269	    assert isinstance(value, EnumValueContract)
+270	    assert table.name == &#x27;modes&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-107">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>270<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+269	    assert isinstance(value, EnumValueContract)
+270	    assert table.name == &#x27;modes&#x27;
+271	    assert table.values == []
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-108">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>271<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+270	    assert table.name == &#x27;modes&#x27;
+271	    assert table.values == []
+272	    assert value.name == &#x27;OFF&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-109">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>272<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+271	    assert table.values == []
+272	    assert value.name == &#x27;OFF&#x27;
+273	    assert value.value == 0
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-110">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>273<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+272	    assert value.name == &#x27;OFF&#x27;
+273	    assert value.value == 0
+274	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-111">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>288<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+287	    argument = ExtendedArgument()
+288	    assert argument.type is None
+289	    assert argument.description is None
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-112">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>289<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+288	    assert argument.type is None
+289	    assert argument.description is None
+290	    assert argument.enum is None
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-113">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_contracts.py" target="_blank">src/tts_dictionary_interface/test/test_contracts.py</a><br>
+    <b>Line number: </b>290<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+289	    assert argument.description is None
+290	    assert argument.enum is None
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-114">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>33<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+32	def test_select_self_returns_top_level_list_items():
+33	    assert select(GENERIC_DOCUMENT, &#x27;.&#x27;) == GENERIC_DOCUMENT
+34	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-115">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>38<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+37	    fields = select(GENERIC_DOCUMENT, &#x27;.[name=&quot;PACKET_A&quot;]/fields&#x27;)
+38	    assert [f[&#x27;name&#x27;] for f in fields] == [&#x27;field_one&#x27;, &#x27;field_two&#x27;]
+39	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-116">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>43<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+42	    matches = select(GENERIC_DOCUMENT, &#x27;.[name=&quot;PACKET_B&quot;]&#x27;)
+43	    assert len(matches) == 1
+44	    assert matches[0][&#x27;name&#x27;] == &#x27;PACKET_B&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-117">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>44<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+43	    assert len(matches) == 1
+44	    assert matches[0][&#x27;name&#x27;] == &#x27;PACKET_B&#x27;
+45	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-118">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>49<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+48	    nested = [[GENERIC_DOCUMENT[0]], GENERIC_DOCUMENT[1]]
+49	    assert select(nested, &#x27;.&#x27;) == GENERIC_DOCUMENT
+50	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-119">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>77<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+76	    names = [p.name for p in doc]
+77	    assert names == [&#x27;PACKET_A&#x27;, &#x27;PACKET_B&#x27;]
+78	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-120">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>83<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+82	    packet = doc[&#x27;PACKET_A&#x27;]
+83	    assert packet.name == &#x27;PACKET_A&#x27;
+84	    assert [f.name for f in packet] == [&#x27;field_one&#x27;, &#x27;field_two&#x27;]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-121">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>84<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+83	    assert packet.name == &#x27;PACKET_A&#x27;
+84	    assert [f.name for f in packet] == [&#x27;field_one&#x27;, &#x27;field_two&#x27;]
+85	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-122">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>95<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+94	    doc = GenericDocument(GENERIC_DOCUMENT)
+95	    assert &#x27;PACKET_A&#x27; in doc
+96	    assert &#x27;NOT_A_REAL_PACKET&#x27; not in doc
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-123">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>96<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+95	    assert &#x27;PACKET_A&#x27; in doc
+96	    assert &#x27;NOT_A_REAL_PACKET&#x27; not in doc
+97	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-124">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>101<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+100	    doc = GenericDocument(GENERIC_DOCUMENT)
+101	    assert len(doc) == 2
+102	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-125">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>115<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+114	    channel = GenericChannel(GENERIC_DOCUMENT[0][&#x27;fields&#x27;][0])
+115	    assert isinstance(channel, ChannelContract)
+116	    assert channel.channel_name == &#x27;field_one&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-126">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>116<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+115	    assert isinstance(channel, ChannelContract)
+116	    assert channel.channel_name == &#x27;field_one&#x27;
+117	    assert channel.module is None
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-127">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>117<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+116	    assert channel.channel_name == &#x27;field_one&#x27;
+117	    assert channel.module is None
+118	    assert channel.measurement_id is None
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-128">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>118<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+117	    assert channel.module is None
+118	    assert channel.measurement_id is None
+119	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-129">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>131<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+130	    evr = GenericEvr({&#x27;name&#x27;: &#x27;SOME_EVENT&#x27;, &#x27;desc&#x27;: &#x27;Something happened.&#x27;})
+131	    assert isinstance(evr, EvrContract)
+132	    assert evr.name == &#x27;SOME_EVENT&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-130">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>132<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+131	    assert isinstance(evr, EvrContract)
+132	    assert evr.name == &#x27;SOME_EVENT&#x27;
+133	    assert evr.message == &#x27;Something happened.&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-131">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>133<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+132	    assert evr.name == &#x27;SOME_EVENT&#x27;
+133	    assert evr.message == &#x27;Something happened.&#x27;
+134	    assert evr.severity is None
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-132">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>134<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+133	    assert evr.message == &#x27;Something happened.&#x27;
+134	    assert evr.severity is None
+135	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-133">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>152<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+151	    doc = JsonTreeDocument(GENERIC_DOCUMENT)
+152	    assert doc.node == GENERIC_DOCUMENT
+153	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-134">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>159<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+158	    doc = JsonTreeDocument(str(doc_path))
+159	    assert doc.node == GENERIC_DOCUMENT
+160	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-135">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>166<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+165	    doc = TreeSemanticDictionary(str(doc_path))
+166	    assert doc.node == [{&#x27;name&#x27;: &#x27;PACKET_A&#x27;, &#x27;fields&#x27;: []}]
+167	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-136">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>172<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+171	    doc = JsonTreeDocument(str(tmp_path))
+172	    assert doc.node == GENERIC_DOCUMENT
+173	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-137">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>238<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+237	    item = doc[&#x27;itemA&#x27;]
+238	    assert item.kind_ref == &#x27;refX&#x27;
+239	    assert item.kind_name == &#x27;KindX&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-138">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>239<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+238	    assert item.kind_ref == &#x27;refX&#x27;
+239	    assert item.kind_name == &#x27;KindX&#x27;
+240	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-139">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>245<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+244	    kind_names = {p.name: p.kind_name for p in doc}
+245	    assert kind_names == {&#x27;itemA&#x27;: &#x27;KindX&#x27;, &#x27;itemB&#x27;: &#x27;KindY&#x27;}
+246	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-140">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>249<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+248	def test_accepts_document_arg_detects_two_positional_arg_callables():
+249	    assert _accepts_document_arg(lambda node, item: None) is True
+250	    assert _accepts_document_arg(lambda node: None) is False
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-141">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>250<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+249	    assert _accepts_document_arg(lambda node, item: None) is True
+250	    assert _accepts_document_arg(lambda node: None) is False
+251	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-142">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>262<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+261	    item = SingleArgItem({&#x27;name&#x27;: &#x27;field_one&#x27;})
+262	    assert item.name == &#x27;field_one&#x27;
+263	    assert item.document == item.node
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-143">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>263<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+262	    assert item.name == &#x27;field_one&#x27;
+263	    assert item.document == item.node
+264	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-144">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>268<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+267	    doc = LookupDocument(GENERIC_LOOKUP_DOCUMENT)
+268	    assert doc.document is doc.node
+269	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-145">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>313<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+312	    field = doc[&#x27;PACKET_A&#x27;][&#x27;field_one&#x27;]
+313	    assert field.document is doc.node
+314	    assert field.kind_name == &#x27;KindX&#x27;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-146">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>314<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+313	    assert field.document is doc.node
+314	    assert field.kind_name == &#x27;KindX&#x27;
+315	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-147">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>330<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+329	    doc = SimpleAitDictionary(GENERIC_DOCUMENT)
+330	    assert doc.document is doc.node
+331	    assert [p.name for p in doc] == [&#x27;PACKET_A&#x27;, &#x27;PACKET_B&#x27;]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-148">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_dictionary_interface/test/test_tree.py" target="_blank">src/tts_dictionary_interface/test/test_tree.py</a><br>
+    <b>Line number: </b>331<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+330	    assert doc.document is doc.node
+331	    assert [p.name for p in doc] == [&#x27;PACKET_A&#x27;, &#x27;PACKET_B&#x27;]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
