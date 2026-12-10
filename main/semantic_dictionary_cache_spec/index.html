@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>Agent skills - tts_dictionary_interface</title>
+    <title>Implementation Spec: SemanticDictionary Node Caching - tts_dictionary_interface</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -13,8 +13,8 @@
     
       <script>
         // Current page data
-        var mkdocs_page_name = "Agent skills";
-        var mkdocs_page_input_path = "agents/README.md";
+        var mkdocs_page_name = "Implementation Spec: SemanticDictionary Node Caching";
+        var mkdocs_page_input_path = "semantic_dictionary_cache_spec.md";
         var mkdocs_page_url = null;
       </script>
     
@@ -23,7 +23,7 @@
     <![endif]-->
       <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
       <script>hljs.highlightAll();</script> 
-<meta name="tts-page-url" content="agents/"></head>
+<meta name="tts-page-url" content="semantic_dictionary_cache_spec/"></head>
 
 <body class="wy-body-for-nav" role="document">
 
@@ -62,7 +62,7 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
-      <li class="breadcrumb-item active">Agent skills</li>
+      <li class="breadcrumb-item active">Implementation Spec: SemanticDictionary Node Caching</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -71,21 +71,75 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="agent-skills">Agent skills</h1>
-<p>Canonical engineering-skill conventions and the cross-repo dependency map live in
-<code>tts_core/teamtools_documentation/docs/agents/</code>. This repo holds only the
-per-repo instance data a skill needs locally.</p>
+                <h1 id="implementation-spec-semanticdictionary-node-caching">Implementation Spec: SemanticDictionary Node Caching</h1>
+<h2 id="overview">Overview</h2>
+<p>This specification outlines the implementation of a caching mechanism for <code>SemanticDictionary</code> to resolve performance issues caused by repeated XML parsing and XPath lookups.</p>
+<h2 id="design-decisions">Design Decisions</h2>
+<h3 id="1-cache-scope-and-lifecycle">1. Cache Scope and Lifecycle</h3>
 <ul>
-<li><strong>Issue tracker:</strong> GitHub Issues at <code>github.com/NASA-JPL-Teamtools-Studio/tts_dictionary_interface</code>
-  (host <code>github.com</code>, <code>-R NASA-JPL-Teamtools-Studio/tts_dictionary_interface</code>).
-  <em>If a skill needs more, see <code>teamtools_documentation/docs/agents/issue-tracker-github-ghe.md</code>.</em></li>
-<li><strong>Adapts:</strong> <code>unknown</code></li>
-<li><strong>Triage labels:</strong> default vocabulary (see <code>teamtools_documentation/docs/agents/triage-labels.md</code>)</li>
-<li><strong>Domain context:</strong> repo-specific domain language is in this repo's <code>CONTEXT.md</code>.</li>
-<li><strong>Ownership:</strong> public</li>
+<li><strong>Scope</strong>: Session-scoped. Each <code>SemanticDictionary</code> instance will maintain its own private cache.</li>
+<li><strong>Lifecycle</strong>: The cache is created upon instantiation and lives for the duration of the object.</li>
 </ul>
+<h3 id="2-cache-mechanism">2. Cache Mechanism</h3>
+<ul>
+<li><strong>Type</strong>: A Python dictionary used as an LRU (Least Recently Used) cache.</li>
+<li><strong>Capacity</strong>: Bounded to 100 entries to prevent unbounded memory growth.</li>
+<li><strong>Concurrency</strong>: Non-thread-safe (to minimize overhead, per developer requirement).</li>
+</ul>
+<h3 id="3-keying-strategy">3. Keying Strategy</h3>
+<p>To avoid collisions between different lookup methods, the cache will use a composite key: <code>(lookup_type, lookup_value)</code>.
+| Method | <code>lookup_type</code> | <code>lookup_value</code> |
+|---|---|---|
+| <code>__getitem__</code> | <code>'getitem'</code> | The item ID (e.g., command stem) |
+| <code>__contains__</code> | <code>'getitem'</code> | The key being checked |
+| <code>__getattr__</code> | <code>'getattr'</code> | The attribute name |
+| <code>__iter__</code> | <code>'getitem'</code> | The item ID (from <code>ITEM_HUMAN_UNIQUE_IDS</code>) |</p>
+<h3 id="4-detailed-implementation-plan">4. Detailed Implementation Plan</h3>
+<h4 id="a-initialization">A. Initialization</h4>
+<p>Add <code>self._cache = collections.OrderedDict()</code> to <code>SemanticDictionary.__init__</code>.</p>
+<h4 id="b-__getitem__-and-__contains__">B. <code>__getitem__</code> and <code>__contains__</code></h4>
+<ul>
+<li>Check <code>self._cache.get(('getitem', item))</code>.</li>
+<li>If present, return/confirm.</li>
+<li>If absent:<ul>
+<li>Perform the existing XPath logic.</li>
+<li>If a result is found, wrap it in the appropriate <code>ITEM_CLASS</code>.</li>
+<li>Add to <code>self._cache</code> with key <code>('getitem', item)</code>.</li>
+<li>Maintain LRU order by moving the key to the end if it exists, or removing the oldest if size &gt; 100.</li>
+</ul>
+</li>
+</ul>
+<h4 id="c-__getattr__">C. <code>__getattr__</code></h4>
+<ul>
+<li>Check <code>self._cache.get(('getattr', attr))</code>.</li>
+<li>If present, return.</li>
+<li>If absent:<ul>
+<li>Perform existing logic.</li>
+<li>Store result in <code>self._cache</code> with key <code>('getattr', attr)</code>.</li>
+<li>Maintain LRU order.</li>
+</ul>
+</li>
+</ul>
+<h4 id="d-__iter__-and-__len__">D. <code>__iter__</code> and <code>__len__</code></h4>
+<ul>
+<li><code>__iter__</code> will implement "lazy population":<ul>
+<li>Iterate through <code>ITEM_XPATHS</code> and <code>ITEM_HUMAN_UNIQUE_IDS</code>.</li>
+<li>For each item, perform the wrap and store in <code>self._cache</code> using <code>('getitem', identifier)</code>.</li>
+</ul>
+</li>
+<li><code>__len__</code> will return the count of items in the <code>'getitem'</code> cache after the first iteration has completed, or a cached count.</li>
+</ul>
+<h4 id="e-invalidation">E. Invalidation</h4>
+<ul>
+<li>No explicit <code>refresh()</code> method will be implemented at this time, as per developer request.</li>
+</ul>
+<h2 id="verification-plan">Verification Plan</h2>
+<ol>
+<li><strong>Profiling</strong>: Run <code>profile_test.py</code> to confirm the speedup factor (expected &gt;10x for subsequent accesses).</li>
+<li><strong>Correctness</strong>: Ensure <code>__getitem__</code>, <code>__getattr__</code>, <code>__contains__</code>, and <code>__iter__</code> all return correct, consistent data.</li>
+</ol>
 <hr />
-<p><a href="https://github.com/NASA-JPL-Teamtools-Studio/tts_dictionary_interface/blob/muszynsk/tts_dictionary_interface-ci-docs/docs/agents/README.md" target="_blank" rel="noopener noreferrer">Edit/Comment on GitHub</a></p>
+<p><a href="https://github.com/NASA-JPL-Teamtools-Studio/tts_dictionary_interface/blob/main/docs/semantic_dictionary_cache_spec.md" target="_blank" rel="noopener noreferrer">Edit/Comment on GitHub</a></p>
               
             </div>
           </div><footer>
