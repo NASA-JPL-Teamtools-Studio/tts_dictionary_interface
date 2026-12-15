@@ -10,6 +10,8 @@ on:
       - "mkdocs.yml"
       - "pyproject.toml"
       - ".github/workflows/publish-docs.yml"
+  release:
+    types: [published]
   workflow_dispatch:
 
 jobs:
