@@ -1,0 +1,17 @@
+{
+  "main": {
+    "published": "2026-12-15",
+    "ref": "main",
+    "type": "branch"
+  },
+  "muszynsk-docs-sync-v0.3.9": {
+    "published": "2026-12-18",
+    "ref": "muszynsk/docs-sync-v0.3.9",
+    "type": "branch"
+  },
+  "v0.4.1": {
+    "published": "2026-12-15",
+    "ref": "v0.4.1",
+    "type": "tag"
+  }
+}
