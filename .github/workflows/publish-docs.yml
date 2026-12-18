@@ -16,9 +16,19 @@ on:
 
 jobs:
   publish:
-    uses: NASA-JPL-Teamtools-Studio/tts_ci_cd/.github/workflows/tts-publish-docs.yml@v0.3.6
+    uses: NASA-JPL-Teamtools-Studio/tts_ci_cd/.github/workflows/tts-publish-docs.yml@v0.3.9
     with:
-      tts_ci_cd_version: "0.3.6"
+      tts_ci_cd_version: "0.3.9"
+      docs_title: "tts_dictionary_interface documentation"
+    permissions:
+      contents: write
+
+  sync:
+    needs: publish
+    if: needs.publish.result == 'success'
+    uses: NASA-JPL-Teamtools-Studio/tts_ci_cd/.github/workflows/tts-docs-sync.yml@v0.3.9
+    with:
+      tts_ci_cd_version: "0.3.9"
       docs_title: "tts_dictionary_interface documentation"
     permissions:
       contents: write
