@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   call-shared-tests:
-    uses: NASA-JPL-Teamtools-Studio/tts_ci_cd/.github/workflows/run_tests_on_pr.yml@v0.3.6
+    uses: NASA-JPL-Teamtools-Studio/tts_ci_cd/.github/workflows/run_tests_on_pr.yml@v0.3.9
     with:
       package_name: tts_dictionary_interface
+      enforce_agentic_standards: true
